@@ -16,10 +16,12 @@ h1 + section { margin-top: 28px; }
 .images.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 figure div { aspect-ratio: 4 / 3; overflow: hidden; background: #f4f4f4; }
 .two figure div { aspect-ratio: 2.02; }
+.tall figure div { aspect-ratio: 1.5; }
+.wide { grid-column: span 2; }
+.wide div { aspect-ratio: 2.726; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fit img { object-fit: contain; padding: 10px; mix-blend-mode: multiply; }
 figcaption { margin-top: 8px; font-size: 16px; line-height: 1.35; }
-.todo div { display: grid; place-items: center; color: #767676; }
 
 @media (max-width: 640px) {
   body { padding: 24px 16px 48px; }
@@ -28,4 +30,6 @@ figcaption { margin-top: 8px; font-size: 16px; line-height: 1.35; }
   .meta { display: block; margin: 2px 0 0; }
   .images, .images.two { grid-template-columns: 1fr; gap: 20px; }
   .two figure div { aspect-ratio: 4 / 3; }
+  .wide { grid-column: auto; }
+  .wide div { aspect-ratio: 2.4; }
 }
