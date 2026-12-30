@@ -5,11 +5,10 @@
 * { box-sizing: border-box; margin: 0; }
 body { max-width: 1160px; margin: 0 auto; padding: 36px 24px 64px; background: #fff; color: #111; font: 17px/1.45 Barlow, sans-serif; }
 h1, h2 { font-weight: 600; line-height: 1.15; text-wrap: balance; }
-h1 { display: inline; font-size: 40px; }
-.back { margin-left: 12px; color: #666; }
+h1 { font-size: 40px; }
 h2 { display: inline; font-size: 28px; }
 section { margin-top: 48px; }
-.back + section { margin-top: 28px; }
+h1 + section { margin-top: 28px; }
 .meta { display: inline; margin-left: 12px; color: #666; }
 .meta + p { margin-top: 4px; }
 
@@ -27,8 +26,7 @@ figcaption { margin-top: 8px; font-size: 16px; line-height: 1.35; }
 
 @media (max-width: 640px) {
   body { padding: 24px 16px 48px; }
-  h1 { display: block; font-size: 32px; }
-  .back { margin-left: 0; }
+  h1 { font-size: 32px; }
   h2 { display: block; font-size: 26px; }
   .meta { display: block; margin: 2px 0 0; }
   .images, .images.two { grid-template-columns: 1fr; gap: 20px; }

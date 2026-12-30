@@ -1,132 +1,163 @@
-/* Main portfolio (index.html) */
+/* Engineering Portfolio (index.html) */
 @font-face { font-family: "Gilda Display"; font-weight: 400; font-display: swap; src: url(fonts/gilda-display-400.woff2) format("woff2"); }
 @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/inter-400.woff2) format("woff2"); }
 @font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/inter-600.woff2) format("woff2"); }
-@font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(fonts/inter-700.woff2) format("woff2"); }
 
-:root { --paper: #f2eddb; --ink: #4d4b44; --line: #b9b8b3; }
+:root { --paper: #f2eddb; --ink: #4d4b44; --dark: #2e2c26; --line: #cdc8b6; }
 
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; background: var(--paper); }
-body { color: var(--ink); font: 16px/1.5 Inter, sans-serif; }
-h1, h2, h3 { font-family: "Gilda Display", serif; font-weight: 400; }
+html { scroll-behavior: smooth; scroll-padding-top: 69px; background: var(--paper); }
+body { color: var(--ink); font: 16px/1.6 Inter, sans-serif; }
+h1, h2, h3 { color: var(--dark); font-family: "Gilda Display", serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
 a { color: inherit; text-decoration: none; }
+p, li { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
-hr { border: 0; border-top: 1px solid var(--line); }
 ul { padding: 0; list-style: none; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--dark); outline-offset: 4px; }
+.nowrap { white-space: nowrap; }
 
-.content-width { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+/* Everything lines up with this column */
+.wrap { max-width: 1264px; margin: 0 auto; padding: 0 32px; }
 
 /* Top bar */
-.top-bar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(242, 237, 219, 0.96); backdrop-filter: blur(10px); }
-.top-bar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand-link { font: 400 25px/1 "Gilda Display", serif; white-space: nowrap; }
-.desktop-nav { display: flex; align-items: center; gap: 24px; }
-.nav-link { font-size: 14px; font-weight: 600; transition: opacity 180ms ease; }
-.nav-link:hover { opacity: 0.62; }
-.mobile-nav { display: none; border-top: 1px solid var(--line); }
-.mobile-nav.is-open { display: grid; gap: 12px; padding-top: 14px; padding-bottom: 18px; }
-.mobile-nav .nav-link { padding: 8px 0; }
+.top-bar { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--line); background: var(--paper); }
+.top-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.brand { color: var(--dark); font: 25px/1 "Gilda Display", serif; }
+.menu { display: flex; gap: 32px; }
+.menu a { padding: 22px 0; font-size: 15px; font-weight: 600; }
+.menu a:hover, .menu a[aria-current], .card > a:hover h2 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.burger { display: none; width: 44px; margin-right: -8px; padding: 0 8px; border: 0; background: none; color: var(--dark); cursor: pointer; }
+.burger svg { display: block; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
-.pill-button, .menu-button { border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: 700 15px/1.25 Inter, sans-serif; cursor: pointer; transition: background 180ms ease, color 180ms ease, transform 180ms ease; }
-.pill-button { display: inline-flex; align-items: center; justify-content: center; min-height: 45px; padding: 10px 20px; text-align: center; }
-.menu-button { display: none; padding: 9px 16px; }
-.pill-button:hover, .menu-button:hover { background: var(--ink); color: var(--paper); }
-.pill-button:hover { transform: translateY(-1px); }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.button { display: inline-block; padding: 11px 22px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1.4; text-align: center; transition: background 180ms, color 180ms; }
+.button:hover { background: var(--ink); color: var(--paper); }
 
-/* Home, University and Extracurricular are views in one page; main.js shows one at a time */
-.route-view { display: none; }
-.route-view.is-active { display: block; animation: rise-in 360ms ease both; }
-@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } }
+/* Home, University and Extracurricular are views of one page; main.js shows one at a time */
+.view { display: none; }
+.view.is-active { display: block; }
 
 /* Home */
-.home-hero { display: grid; grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr); gap: 76px; align-items: center; padding: 72px 0 68px; }
-.profile-column { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.headshot { width: 300px; height: 300px; object-fit: cover; border-radius: 50%; }
-.profile-name { margin-top: 26px; font-size: 44px; line-height: 1.1; }
-.profile-subtitle { margin: 10px 0 22px; font-size: 22px; line-height: 1.45; }
-.button-stack { display: grid; gap: 12px; width: 300px; }
-.about-heading { margin-bottom: 22px; font-size: 48px; line-height: 1.08; }
-.about-copy { line-height: 1.75; }
-.skills-heading { margin: 28px 0 7px; font-weight: 700; }
-.about-photo { width: 100%; margin-top: 30px; }
+.hero { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 72px; align-items: center; padding: 64px 0; }
+.headshot { width: 100%; border-radius: 50%; }
+.hero h1 { font-size: 60px; }
+.subtitle { margin: 8px 0 20px; font-size: 21px; }
+.about { max-width: 66ch; margin-bottom: 28px; font-size: 17px; line-height: 1.7; }
+.cards, .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 64px 0; border-top: 1px solid var(--line); }
+.card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.card h2 { margin: 20px 0 12px; font-size: 30px; }
+.card ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; }
+.card ul a, .jump a { text-decoration: underline; text-decoration-color: #a9a593; text-underline-offset: 4px; }
+.card ul a:hover, .jump a:hover { text-decoration-color: currentColor; }
+.skills { align-items: center; }
+.skills h2 { margin-bottom: 20px; font-size: 36px; }
+.skills dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+dt, strong { color: var(--dark); font-weight: 600; }
+dd { margin: 0; }
+.logo { width: auto; height: 48px; }
+.logo.uksdc { height: 64px; }
+.logo.cadets { height: 42px; }
+.logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 36px 0; border-top: 1px solid var(--line); }
 
-.logo { height: 56px; width: auto; }
-.logo-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 26px; padding: 34px 0; }
-.logo-group { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
-.logo.uksdc { height: 80px; }
+/* University and Extracurricular */
+.page-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 32px; align-items: center; padding: 56px 0 40px; }
+.page-header h1 { font-size: 46px; }
+.jump { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 28px; }
+.next { padding-bottom: 72px; text-align: center; }
 
-.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 58px 0 70px; }
-.card { display: flex; flex-direction: column; align-items: center; }
-.card img { width: 100%; aspect-ratio: 6 / 7; object-fit: cover; }
-.card h2 { min-height: 58px; margin: 20px 0 18px; font-size: 26px; font-weight: 700; line-height: 1.14; text-align: center; }
+.project { padding: 56px 0 72px; border-top: 1px solid var(--line); }
+.project-header { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
+.project-header h2 { font-size: 36px; }
+.meta { margin-top: 6px; font-size: 17px; }
+.date { white-space: nowrap; }
 
-/* Project views */
-.projects { padding: 54px 0 70px; }
-.projects-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
-.projects-top .pill-button { flex: none; }
-.projects-title { margin-bottom: 30px; font-size: 30px; font-weight: 700; line-height: 1.2; text-align: center; }
-.projects-heading { margin: 34px 0 8px; font-size: 40px; line-height: 1.12; }
-.projects-subheading { margin-bottom: 30px; font-size: 22px; font-weight: 700; }
-.projects-end { display: flex; justify-content: center; padding-top: 10px; }
+/* Images in a row share one height and fill the full width: --r is each image's shape (width / height) */
+.gallery { display: flex; gap: 16px; }
+.gallery figure { flex: calc(var(--r)) 1 0; min-width: 0; }
+figure img { width: 100%; aspect-ratio: var(--r); object-fit: cover; background: #fff; }
+figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; }
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 
-.project { padding: 52px 0; }
-.project > .logo { height: 48px; }
-.project > .logo.uksdc { height: 67px; }
-.project-title { font-size: 30px; font-weight: 700; line-height: 1.2; text-align: center; }
-.project-meta { margin: 10px 0 36px; font-size: 18px; text-align: center; text-wrap: balance; }
-.project-layout { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: 48px; align-items: start; }
-.project-copy { font-size: 17px; line-height: 1.7; }
-.project-copy section { margin-bottom: 28px; }
-.project-copy h3 { margin-bottom: 8px; font-size: 34px; line-height: 1.15; }
-.project-copy ul { padding-left: 22px; }
-.project-copy li { margin-bottom: 10px; }
-.nowrap { white-space: nowrap; }
-.project-copy img, .project-photos img { width: 100%; }
-.project-photos { display: grid; gap: 16px; }
-.project-photos .square { aspect-ratio: 1; object-fit: cover; object-position: 50% 62%; }
+.details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; margin-top: 36px; }
+.details .wide { grid-column: span 2; }
+.details h3 { margin-bottom: 12px; font-size: 25px; }
+.details ul { display: grid; gap: 14px; }
+.details .wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 48px; }
+.details strong { display: block; }
+.details figure { margin-top: 20px; }
+.details * + h3 { margin-top: 28px; }
 
-/* Contact */
-.contact { padding: 62px 0 76px; text-align: center; }
-.contact h2 { margin-bottom: 16px; font-size: 40px; line-height: 1.12; }
-.contact p { max-width: 700px; margin: 0 auto 26px; line-height: 1.7; text-wrap: balance; }
-.contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.lightbox { margin: auto; max-width: none; max-height: none; padding: 0; border: 0; background: none; cursor: zoom-out; }
+.lightbox img { max-width: 94vw; max-height: 94vh; background: #fff; }
+.lightbox::backdrop { background: rgba(46, 44, 38, 0.88); }
 
-@media (max-width: 799px) {
-  .content-width { padding: 0 16px; }
-  .top-bar-inner { min-height: 60px; }
-  .desktop-nav { display: none; }
-  .menu-button { display: inline-flex; }
+/* Footer */
+.contact { padding: 56px 0 72px; border-top: 1px solid var(--line); text-align: center; }
+.contact h2 { font-size: 36px; }
+.contact p { margin: 10px 0 24px; }
+.contact .buttons { justify-content: center; }
 
-  .home-hero { grid-template-columns: minmax(0, 1fr); gap: 46px; padding: 42px 0 48px; }
-  .headshot { width: 240px; height: 240px; border-radius: 120px 120px 0 0; }
-  .profile-name { margin-top: 22px; }
-  .profile-subtitle { margin-bottom: 20px; }
-  .button-stack { width: 100%; }
-  .about-heading { margin-bottom: 16px; }
-  .about-photo { margin-top: 24px; }
-
-  .logo, .project > .logo { height: 40px; }
-  .logo.uksdc, .project > .logo.uksdc { height: 56px; }
-  .logo-row { justify-content: center; gap: 18px 24px; padding: 28px 0; }
-
-  .card-grid { grid-template-columns: minmax(0, 1fr); gap: 42px; padding: 42px 0 52px; }
-  .card img { aspect-ratio: 4 / 3; }
-  .card h2 { min-height: 0; margin-bottom: 16px; }
-  .card .pill-button { width: 100%; }
-
-  .projects { padding: 38px 0 52px; }
-  .projects-top { align-items: flex-start; margin-bottom: 28px; }
-  .project { padding: 40px 0; }
-  .project > .logo { margin: 0 auto 14px; }
-  .project-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-
-  .contact { padding: 48px 0 60px; }
-  .contact-actions { display: grid; }
+/* Small laptop, or zoomed in a little */
+@media (max-width: 1099px) {
+  .hero { grid-template-columns: 260px minmax(0, 1fr); gap: 48px; }
+  .details { gap: 40px 32px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .route-view.is-active { animation: none; }
+/* Tablet, or zoomed in a lot: burger menu, and Scope goes above the other text */
+@media (max-width: 899px) {
+  html { scroll-padding-top: 61px; }
+  .wrap { padding: 0 20px; }
+  .burger { display: block; height: 60px; }
+  .menu { display: none; width: 100%; padding: 6px 0 14px; border-top: 1px solid var(--line); }
+  .menu.is-open { display: grid; gap: 0; }
+  .menu a { padding: 11px 0; font-size: 16px; }
+
+  .hero { grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; padding: 48px 0; }
+  .hero h1 { font-size: 48px; }
+  .cards, .skills { padding: 48px 0; }
+  .card h2 { font-size: 25px; }
+  .card ul { grid-template-columns: minmax(0, 1fr); }
+  .logo { height: 40px; }
+  .logo.uksdc { height: 54px; }
+  .logo.cadets { height: 34px; }
+
+  .page-header { padding: 40px 0 32px; }
+  .page-header h1 { font-size: 38px; }
+  .project { padding: 44px 0 52px; }
+  .project-header h2 { font-size: 32px; }
+  .details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; margin-top: 28px; }
+  .details .scope, .details .wide { grid-column: 1 / -1; }
+  .details .scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 32px; }
+  .scope p:last-child { grid-column: 1 / -1; }
+  .scope figure { grid-area: 1 / 2 / 3; margin-top: 4px; }
 }
+
+/* Phone: one column */
+@media (max-width: 599px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px 0 44px; }
+  .headshot { width: 240px; margin: 0 auto; }
+  .hero h1, .subtitle { text-align: center; }
+  .buttons { flex-direction: column; }
+  .cards, .skills { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .logos { justify-content: center; gap: 24px 36px; }
+
+  .page-header { grid-template-columns: minmax(0, 1fr); }
+  .page-header h1 { font-size: 35px; }
+  .page-header .logo { order: -1; }
+  .project { display: flex; flex-direction: column; }
+  .project-header { flex-direction: column-reverse; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+  .meta { font-size: 16px; }
+  .meta .dot { display: none; }
+  .date { display: block; }
+
+  /* First image, then the text, then the other images */
+  .gallery { display: contents; }
+  .gallery figure { flex: none; order: 2; margin-top: 20px; }
+  .gallery figure:first-child { order: 0; margin-top: 0; }
+  .details { order: 1; }
+  .details, .details .wide ul { grid-template-columns: minmax(0, 1fr); }
+  .details .scope { display: block; }
+  .scope figure { margin-top: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

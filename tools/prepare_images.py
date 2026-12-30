@@ -43,5 +43,5 @@ if __name__ == "__main__":
     src, dst = args
     w, h = prepare(src, dst, max_edge)
     size = f'width="{w}" height="{h}" alt="DESCRIPTION" loading="lazy"'
-    print(f'index.html:\n<img src="{dst}" {size}>')
+    print(f'index.html:\n<figure style="--r: {w} / {h}"><img src="{dst}" {size}><figcaption>CAPTION</figcaption></figure>')
     print(f'design-portfolio/index.html:\n<figure><div><img src="../{dst}" {size}></div><figcaption>CAPTION</figcaption></figure>')
