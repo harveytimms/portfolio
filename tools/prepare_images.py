@@ -42,4 +42,4 @@ if __name__ == "__main__":
         del args[i:i + 2]
     src, dst = args
     w, h = prepare(src, dst, max_edge)
-    print(f'<img src="{dst}" width="{w}" height="{h}" style="--r:{w/h:.3f}" alt="DESCRIPTION" loading="lazy">')
+    print(f'<img src="{dst}" width="{w}" height="{h}" alt="DESCRIPTION" loading="lazy">')

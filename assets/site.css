@@ -2,29 +2,28 @@
 @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/barlow-600.woff2) format("woff2"); }
 
 * { box-sizing: border-box; margin: 0; }
-body { max-width: 1100px; margin: 0 auto; padding: 48px 24px 96px; background: #fff; color: #111; font: 18px/1.5 Barlow, sans-serif; }
+body { max-width: 1040px; margin: 0 auto; padding: 48px 24px 96px; background: #fff; color: #111; font: 18px/1.5 Barlow, sans-serif; }
 h1, h2 { font-weight: 600; line-height: 1.15; }
 h1 { font-size: 40px; }
 h2 { font-size: 30px; }
-section { margin-top: 88px; }
+section { margin-top: 80px; }
 h1 + section { margin-top: 48px; }
-p { max-width: 720px; margin-top: 8px; }
-.meta { margin-top: 2px; color: #666; }
+.meta { margin: 4px 0 12px; color: #666; }
+ul { padding-left: 20px; }
+p + ul { margin-top: 12px; }
+li + li { margin-top: 6px; }
 
-/* Images in a row share one height and are never cropped. --r is width / height. */
-.row { display: flex; gap: 12px; margin-top: 12px; }
-p + .row { margin-top: 24px; }
-.row img { flex: var(--r) 1 0; min-width: 0; width: 0; height: auto; aspect-ratio: var(--r); }
+/* Each row is a bullet on the left and the image it describes on the right */
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; }
+.row + .row { margin-top: 16px; }
+.row img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.row img.fit { object-fit: contain; }
 
-/* Team and people photos: kept small */
-.small img { flex: 0 0 auto; width: calc(150px * var(--r)); }
-
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   body { padding: 28px 16px 64px; font-size: 17px; }
   h1 { font-size: 34px; }
   h2 { font-size: 26px; }
   section { margin-top: 64px; }
-  .row:not(.small) { flex-direction: column; }
-  .row:not(.small) img { flex: none; width: 100%; }
-  .small img { width: calc(100px * var(--r)); }
+  .row { grid-template-columns: 1fr; gap: 12px; }
+  .row + .row { margin-top: 28px; }
 }
