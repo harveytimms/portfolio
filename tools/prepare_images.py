@@ -4,8 +4,8 @@ Usage (from the repo root):
     python3 tools/prepare_images.py SOURCE.jpg images/<project>/<name>.jpg [--max 1600]
 
 Photos are saved as progressive JPEG (quality 82), diagrams as optimised PNG,
-with EXIF (including GPS) removed. Prints the <figure> tag to paste into
-index.html with the correct width and height.
+with EXIF (including GPS) removed. Prints the tag to paste into each page, with
+the correct width and height.
 """
 import sys
 from pathlib import Path
@@ -42,4 +42,6 @@ if __name__ == "__main__":
         del args[i:i + 2]
     src, dst = args
     w, h = prepare(src, dst, max_edge)
-    print(f'<figure><div><img src="{dst}" width="{w}" height="{h}" alt="DESCRIPTION" loading="lazy"></div><figcaption>CAPTION</figcaption></figure>')
+    size = f'width="{w}" height="{h}" alt="DESCRIPTION" loading="lazy"'
+    print(f'index.html:\n<img src="{dst}" {size}>')
+    print(f'design-portfolio/index.html:\n<figure><div><img src="../{dst}" {size}></div><figcaption>CAPTION</figcaption></figure>')

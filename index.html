@@ -1,163 +1,378 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harvey Timms Portfolio</title>
-<meta name="description" content="Product design and engineering projects by Harvey Timms.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Harvey Timms Portfolio">
-<meta property="og:url" content="https://harveytimms.github.io/portfolio/">
-<meta property="og:image" content="https://harveytimms.github.io/portfolio/images/rocket/final-rocket.jpg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harvey Timms | Engineering Portfolio</title>
+  <meta name="description" content="Harvey Timms, Mechanical Engineering student at the University of Sheffield, looking for a 2027–28 placement year.">
+  <link rel="canonical" href="https://harveytimms.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Harvey Timms | Engineering Portfolio">
+  <meta property="og:description" content="Harvey Timms, Mechanical Engineering student at the University of Sheffield, looking for a 2027–28 placement year.">
+  <meta property="og:url" content="https://harveytimms.github.io/portfolio/">
+  <meta property="og:image" content="https://harveytimms.github.io/portfolio/images/home/headshot.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f2eddb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/main.css">
+  <noscript><style>.route-view { display: block; }</style></noscript>
+  <script src="assets/main.js" defer></script>
 </head>
 <body>
-<h1>Harvey Timms Portfolio</h1>
+  <header class="top-bar">
+    <div class="content-width top-bar-inner">
+      <a class="brand-link" href="#home">Harvey Timms</a>
+      <nav class="desktop-nav" aria-label="Main">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#university">University</a>
+        <a class="nav-link" href="#extracurricular">Extracurricular</a>
+        <a class="nav-link" href="design-portfolio/">Design Portfolio</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
+    <nav id="mobile-nav" class="content-width mobile-nav" aria-label="Main, phone">
+      <a class="nav-link" href="#home">Home</a>
+      <a class="nav-link" href="#university">University</a>
+      <a class="nav-link" href="#extracurricular">Extracurricular</a>
+      <a class="nav-link" href="design-portfolio/">Design Portfolio</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<section id="ebike">
-  <h2>E-Bike Gearbox</h2>
-  <p class="meta">University project · Sept 2026 – now</p>
-  <p>Designed a gearbox using acrylic for an electric bike, mounted to the bike's seat stays.</p>
-  <div class="images two">
-    <figure>
-      <div><img src="images/ebike/final-cad.jpg" width="1397" height="692" alt="Render of the final gearbox: a belt drive and planetary gears in a clear acrylic housing"></div>
-      <figcaption>Final design: 2-stage belt drive to planetary gears, modelled in CAD.</figcaption>
-    </figure>
-    <figure class="fit">
-      <div><img src="images/ebike/distance-vs-ratio.png" width="1458" height="1060" alt="Graph of wheel rotations in 30 seconds against gear ratio"></div>
-      <figcaption>Simulated the distance covered in a 30 s test against a friction clutch resistance to identify the optimum gear ratio.</figcaption>
-    </figure>
-  </div>
-</section>
+  <main class="content-width">
+    <section id="home-view" class="route-view" aria-labelledby="home-name">
+      <div class="home-hero">
+        <div class="profile-column">
+          <img class="headshot" src="images/home/headshot.jpg" width="799" height="669" alt="Harvey Timms">
+          <h1 id="home-name" class="profile-name">Harvey Timms</h1>
+          <p class="profile-subtitle">Mechanical Engineering Student</p>
+          <div class="button-stack">
+            <a class="pill-button" href="mailto:harveytimms2@gmail.com">harveytimms2@gmail.com</a>
+            <a class="pill-button" href="https://www.linkedin.com/in/harvey-timms" target="_blank" rel="noopener noreferrer">linkedin.com/in/harvey-timms</a>
+          </div>
+        </div>
+        <div class="about-column">
+          <h2 class="about-heading">About Me</h2>
+          <p class="about-copy">I’m a second-year Mechanical Engineering student at the University of Sheffield, looking for a 2027–28 placement year in design or R&amp;D engineering. I enjoy taking a design from brief to tested prototype and backing every decision with modelling and data. Friendly, approachable and always keen to learn, I thrive in collaborative teams working on meaningful projects.</p>
+          <p class="skills-heading">Technical Skills</p>
+          <p class="about-copy">Fusion 360 (CAD, CAM and static stress analysis) · MATLAB · Python (Pandas, NumPy, Matplotlib) · Arduino (C++) · Ansys Granta EduPack · Microsoft Office</p>
+          <img class="about-photo" src="images/home/about-me.jpg" width="1600" height="1066" alt="Harvey Timms working through a design with a teammate" loading="lazy">
+        </div>
+      </div>
+      <hr>
+      <div class="logo-row">
+        <img class="logo" src="images/logos/sheffield.png" width="791" height="240" alt="University of Sheffield" loading="lazy">
+        <img class="logo" src="images/logos/iforge.png" width="667" height="240" alt="iForge Makerspace" loading="lazy">
+        <img class="logo" src="images/logos/edt.png" width="787" height="216" alt="EDT" loading="lazy">
+        <img class="logo uksdc" src="images/logos/uksdc.png" width="127" height="103" alt="UK Space Design Competition" loading="lazy">
+      </div>
+      <hr>
+      <div class="card-grid">
+        <article class="card">
+          <img src="images/rocket/final-rocket.jpg" width="800" height="678" alt="Water bottle rocket on its launcher" loading="lazy">
+          <h2>University Engineering Projects</h2>
+          <a class="pill-button" href="#university" aria-label="Explore University Engineering Projects">Click here to explore</a>
+        </article>
+        <article class="card">
+          <img src="images/edt/strain-gauges.jpg" width="800" height="360" alt="Crater levelling tool mechanism" loading="lazy">
+          <h2>Extracurricular Engineering Projects</h2>
+          <a class="pill-button" href="#extracurricular" aria-label="Explore Extracurricular Engineering Projects">Click here to explore</a>
+        </article>
+        <article class="card">
+          <img src="images/ebike/final-cad.jpg" width="1397" height="692" alt="Render of the e-bike gearbox" loading="lazy">
+          <h2>Design Portfolio</h2>
+          <a class="pill-button" href="design-portfolio/" aria-label="Explore Design Portfolio">Click here to explore</a>
+        </article>
+      </div>
+    </section>
 
-<section id="avis">
-  <h2>Avis Drone Labs</h2>
-  <p class="meta">University team · 2026 – now</p>
-  <p>Designed an unmanned firefighting drone for the IMechE UAS Challenge.</p>
-  <div class="images">
-    <figure class="fit">
-      <div><img src="images/avis/valve.png" width="1090" height="1024" alt="Section view of a servo-driven plug valve in the water tank" loading="lazy"></div>
-      <figcaption>Designed a lightweight servo-driven valve for the drone's water tank using 3D printed TPU seal.</figcaption>
-    </figure>
-    <figure class="fit wide">
-      <div><img src="images/avis/fuselage.png" width="1600" height="502" alt="CAD model of the laser-cut fuselage with the water tank inside" loading="lazy"></div>
-      <figcaption>Designed a plywood fuselage to hold the water tank and avionics.</figcaption>
-    </figure>
-  </div>
-</section>
+    <section id="university-view" class="route-view projects" aria-labelledby="university-title">
+      <div class="projects-top">
+        <img class="logo" src="images/logos/sheffield.png" width="791" height="240" alt="University of Sheffield" loading="lazy">
+        <a class="pill-button" href="#home">Back to home</a>
+      </div>
+      <h1 id="university-title" class="projects-title">University Engineering Projects</h1>
+      <hr>
+      <h2 class="projects-heading">Mechanical Engineering MEng</h2>
+      <p class="projects-subheading">Degree project learning spotlight</p>
+      <hr>
+      <article class="project" id="ebike">
+        <h2 class="project-title">E-Bike Gearbox</h2>
+        <p class="project-meta">Design and Analysis · <span class="nowrap">Sept 2026 – Present</span></p>
+        <div class="project-layout">
+          <div class="project-copy">
+            <section>
+              <h3>Scope</h3>
+              <p>Designed an acrylic gearbox for an electric bike, mounted to the bike’s seat stays and limited to a 250&nbsp;W motor and six sheets of 3&nbsp;mm acrylic.</p>
+            </section>
+            <section>
+              <h3>Solution</h3>
+              <ul>
+                <li><strong>Transmission Design:</strong> Designed a <span class="nowrap">2-stage</span> belt drive to planetary gears, modelled in CAD.</li>
+                <li><strong>Concept Selection:</strong> Compared six belt, spur and planetary gear layouts on tooth stress and acrylic use.</li>
+                <li><strong>Gear Ratio:</strong> Simulated the distance covered in a 30&nbsp;s test against a friction clutch resistance to identify the optimum gear ratio.</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Learning</h3>
+              <ul>
+                <li><strong>Project Management:</strong> Planned tasks, timelines and resources in Excel, using a work breakdown structure and critical path analysis.</li>
+              </ul>
+            </section>
+          </div>
+          <div class="project-photos">
+            <img src="images/ebike/final-cad.jpg" width="1397" height="692" alt="Render of the final gearbox: a belt drive and planetary gears in a clear acrylic housing" loading="lazy">
+            <img src="images/ebike/distance-vs-ratio.png" width="1458" height="1060" alt="Graph of wheel rotations in 30 seconds against gear ratio" loading="lazy">
+          </div>
+        </div>
+      </article>
+      <hr>
+      <article class="project" id="rocket">
+        <h2 class="project-title">Water Bottle Rocket</h2>
+        <p class="project-meta">Design, Manufacture and Analysis · Team Lead · <span class="nowrap">Feb – Jun 2026</span></p>
+        <div class="project-layout">
+          <div class="project-copy">
+            <section>
+              <h3>Scope</h3>
+              <p>Designed, built and launched water rockets that delivered a medicine payload to a target 60–90&nbsp;m away.</p>
+            </section>
+            <section>
+              <h3>Solution</h3>
+              <ul>
+                <li><strong>Launch System:</strong> Designed and built an adjustable-angle launcher using laser-cut plywood.</li>
+                <li><strong>Rocket Manufacture:</strong> Used CAM to cut an XPS foam rocket body on a CNC router, and vacuum formed a HIPS nosecone.</li>
+                <li><strong>Digital Twin:</strong> Built a MATLAB model of the propulsion dynamics to predict each rocket’s flight path.</li>
+                <li><strong>Test Programme:</strong> Ran 5 test launches varying rocket mass and pressure, validating the model to less than 6% error across the target range.</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Learning</h3>
+              <ul>
+                <li><strong>Team Leadership:</strong> Led the team, managing stakeholders and deadlines and facilitating meetings.</li>
+                <li><strong>Risk Management:</strong> Wrote the launch day risk assessment.</li>
+                <li><strong>Technical Reporting:</strong> Wrote a lab report comparing the model against thrust test rig data.</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Outcome</h3>
+              <p>Awarded 1st out of 61 teams for accuracy, landing all 3 rockets in the 5&nbsp;m target zone.</p>
+            </section>
+            <img src="images/rocket/trajectory.png" width="1520" height="1004" alt="Graph of rocket altitude against distance for launch angles of 30, 45 and 60 degrees, all landing at the same distance" loading="lazy">
+          </div>
+          <div class="project-photos">
+            <img src="images/rocket/scenario.png" width="548" height="253" alt="Launch scenario: clear a 3 m tree at 50 m and land at a target 60 to 90 m away, within 2.5 m" loading="lazy">
+            <img src="images/rocket/final-rocket.jpg" width="800" height="678" alt="Final rocket beside its adjustable-angle launcher" loading="lazy">
+            <img src="images/rocket/team.jpg" width="800" height="600" alt="Rocket team on launch day" loading="lazy">
+            <img class="square" src="images/rocket/launch.jpg" width="791" height="1440" alt="Launching the rocket" loading="lazy">
+          </div>
+        </div>
+      </article>
+      <hr>
+      <article class="project" id="gec">
+        <h2 class="project-title">Global Engineering Challenge</h2>
+        <p class="project-meta">Multidisciplinary Team Challenge · <span class="nowrap">Jan 2026</span></p>
+        <div class="project-layout">
+          <div class="project-copy">
+            <section>
+              <h3>Scope</h3>
+              <p>Created a flood risk mitigation plan for Sheffield’s River Don and River Sheaf in a week-long team challenge.</p>
+            </section>
+            <section>
+              <h3>Solution</h3>
+              <ul>
+                <li><strong>Flood Risk:</strong> Researched existing documentation to identify areas at risk of flooding.</li>
+                <li><strong>Infrastructure Options:</strong> Compared grey and green infrastructure on cost, ethics, sustainability and inclusivity.</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Learning</h3>
+              <ul>
+                <li><strong>Stakeholder Analysis:</strong> Mapped the stakeholders and how the problem connects in a rich picture.</li>
+                <li><strong>Communication:</strong> Presented our research and solutions to students and a panel of industry mentors.</li>
+              </ul>
+            </section>
+            <img src="images/gec/design-ideas.png" width="1598" height="652" alt="Sketches of grey and green infrastructure options" loading="lazy">
+          </div>
+          <div class="project-photos">
+            <img src="images/gec/rich-picture.png" width="799" height="715" alt="Rich picture of the flooding problem and its stakeholders" loading="lazy">
+            <img src="images/gec/flood-map.jpg" width="799" height="461" alt="Flood risk map of Sheffield" loading="lazy">
+          </div>
+        </div>
+      </article>
+      <hr>
+      <article class="project" id="reaching-aid">
+        <h2 class="project-title">Reaching Aid</h2>
+        <p class="project-meta">Design and Analysis · <span class="nowrap">Oct – Dec 2025</span></p>
+        <div class="project-layout">
+          <div class="project-copy">
+            <section>
+              <h3>Scope</h3>
+              <p>Designed a reaching aid for users with limited wrist movement and grip strength, with sustainability as a key consideration.</p>
+            </section>
+            <section>
+              <h3>Solution</h3>
+              <ul>
+                <li><strong>User-Centred Design:</strong> Developed concepts for user control, extendibility and jaw design.</li>
+                <li><strong>Materials and Processes:</strong> Selected materials and manufacturing processes in Ansys Granta EduPack to design for manufacture.</li>
+                <li><strong>Prototyping:</strong> Prototyped the gripper mechanisms in laser-cut MDF.</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Learning</h3>
+              <ul>
+                <li><strong>Sustainability:</strong> Created eco-audits to measure and improve the design’s sustainability.</li>
+                <li><strong>Integrated Analysis:</strong> Validated design durability with FMEA, FEA and tensile testing.</li>
+              </ul>
+            </section>
+            <img src="images/reaching-aid/concepts.png" width="800" height="526" alt="Concept sketches for the reaching aid" loading="lazy">
+          </div>
+          <div class="project-photos">
+            <img src="images/reaching-aid/prototype.jpg" width="1171" height="1535" alt="MDF prototype of the gripper mechanism" loading="lazy">
+            <img src="images/reaching-aid/tensile-test.jpg" width="1151" height="1535" alt="Tensile testing a sample" loading="lazy">
+          </div>
+        </div>
+      </article>
+      <div class="projects-end"><a class="pill-button" href="#home">Back to home</a></div>
+    </section>
 
-<section id="iforge">
-  <h2>iForge Makerspace</h2>
-  <p class="meta">University makerspace · Jan 2026 – now</p>
-  <p>Running the University of Sheffield's student makerspace.</p>
-  <div class="images two">
-    <figure>
-      <div><img src="images/iforge/advising.jpg" width="800" height="360" alt="Advising a student in the workshop" loading="lazy"></div>
-      <figcaption>Training and assessing users on 15 machines, and advising on design for manufacture.</figcaption>
-    </figure>
-    <figure>
-      <div><img src="images/iforge/portrait.jpg" width="1469" height="1501" alt="Harvey Timms in the iForge workshop" style="object-position: 50% 28%" loading="lazy"></div>
-      <figcaption>Maintaining the CNC mill and router, and introduced 4-axis machining.</figcaption>
-    </figure>
-  </div>
-</section>
+    <section id="extracurricular-view" class="route-view projects" aria-labelledby="extracurricular-title">
+      <div class="projects-top">
+        <div class="logo-group">
+          <img class="logo" src="images/logos/iforge.png" width="667" height="240" alt="iForge Makerspace" loading="lazy">
+          <img class="logo" src="images/logos/edt.png" width="787" height="216" alt="EDT" loading="lazy">
+          <img class="logo uksdc" src="images/logos/uksdc.png" width="127" height="103" alt="UK Space Design Competition" loading="lazy">
+        </div>
+        <a class="pill-button" href="#home">Back to home</a>
+      </div>
+      <h1 id="extracurricular-title" class="projects-title">Extracurricular Engineering Projects</h1>
+      <hr>
+      <h2 class="projects-heading">Mechanical Engineering</h2>
+      <p class="projects-subheading">Extracurricular projects spotlight</p>
+      <hr>
+      <article class="project" id="avis">
+        <h2 class="project-title">Avis Drone Labs</h2>
+        <p class="project-meta">IMechE UAS Challenge · University Team · <span class="nowrap">2026 – Present</span></p>
+        <div class="project-layout">
+          <div class="project-copy">
+            <section>
+              <h3>Scope</h3>
+              <p>Designed an unmanned firefighting drone for the IMechE UAS Challenge.</p>
+            </section>
+            <section>
+              <h3>Solution</h3>
+              <ul>
+                <li><strong>Water Tank Valve:</strong> Designed a lightweight servo-driven valve for the drone’s water tank, using a 3D printed TPU seal.</li>
+                <li><strong>Fuselage:</strong> Designed a plywood fuselage to hold the water tank and avionics.</li>
+              </ul>
+            </section>
+            <img src="images/avis/fuselage.png" width="1600" height="502" alt="CAD of the plywood fuselage holding the water tank and avionics" loading="lazy">
+          </div>
+          <div class="project-photos">
+            <img src="images/avis/valve.png" width="1090" height="1024" alt="Section view of the servo-driven valve in the water tank" loading="lazy">
+          </div>
+        </div>
+      </article>
+      <hr>
+      <article class="project" id="iforge">
+        <img class="logo" src="images/logos/iforge.png" width="667" height="240" alt="iForge Makerspace" loading="lazy">
+        <h2 class="project-title">iForge Makerspace</h2>
+        <p class="project-meta">Volunteer Technician and Supervisor · <span class="nowrap">Jan 2026 – Present</span></p>
+        <div class="project-layout">
+          <div class="project-copy">
+            <section>
+              <h3>Scope</h3>
+              <p>Running the University of Sheffield’s student makerspace.</p>
+            </section>
+            <section>
+              <h3>Role</h3>
+              <ul>
+                <li><strong>User Training:</strong> Training and assessing users on 15 machines and 4 software packages.</li>
+                <li><strong>Design Advice:</strong> Advising users on design for manufacture.</li>
+                <li><strong>Health and Safety:</strong> Monitoring health and safety in the workshop.</li>
+                <li><strong>CNC Machining:</strong> Maintaining the CNC mill and router, and introduced <span class="nowrap">4-axis</span> machining.</li>
+              </ul>
+            </section>
+            <img src="images/iforge/advising.jpg" width="800" height="360" alt="Advising a user in the iForge workshop" loading="lazy">
+          </div>
+          <div class="project-photos">
+            <img src="images/iforge/portrait.jpg" width="1469" height="1501" alt="Harvey in the iForge workshop" loading="lazy">
+          </div>
+        </div>
+      </article>
+      <hr>
+      <article class="project" id="crater">
+        <img class="logo" src="images/logos/edt-industrial-cadets.png" width="765" height="115" alt="EDT Industrial Cadets" loading="lazy">
+        <h2 class="project-title">Crater Levelling Tool</h2>
+        <p class="project-meta">EDT Industrial Cadets Gold and Silver Awards · Technical Lead · <span class="nowrap">Oct 2023 – May 2024</span></p>
+        <div class="project-layout">
+          <div class="project-copy">
+            <section>
+              <h3>Scope</h3>
+              <p>Designed and built a prototype crater levelling tool based on a Sellafield design problem, co-leading a team of six.</p>
+            </section>
+            <section>
+              <h3>Solution</h3>
+              <ul>
+                <li><strong>Mechanism Design:</strong> Designed the scissor linkage mechanism in CAD, using a motion study to measure its range of motion and eliminate collisions.</li>
+                <li><strong>Manufacture:</strong> 3D printed and laser cut the parts, and assembled them using shoulder bolts for an H8/f7 running fit.</li>
+                <li><strong>Automation:</strong> Programmed stepper motors with Arduino, and automated actuation using strain-gauge sensors.</li>
+                <li><strong>Winch Module:</strong> Designed and built a rotating winch module that gave the tool 3&nbsp;axes of motion.</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Outcome</h3>
+              <p>Built a scale model rig to test the prototype, winning the Most Innovative Design Award and the EDT Industrial Cadets Gold Award.</p>
+            </section>
+            <img src="images/edt/team-rig.jpg" width="1600" height="1200" alt="The team with the scale model test rig" loading="lazy">
+          </div>
+          <div class="project-photos">
+            <img src="images/edt/brief.jpg" width="800" height="708" alt="Photo from the Sellafield design brief" loading="lazy">
+            <img src="images/edt/prototype.jpg" width="799" height="557" alt="Scissor linkage prototype" loading="lazy">
+            <img src="images/edt/strain-gauges.jpg" width="800" height="360" alt="Strain gauges and lead screw on the mechanism" loading="lazy">
+          </div>
+        </div>
+      </article>
+      <hr>
+      <article class="project" id="uksdc">
+        <img class="logo uksdc" src="images/logos/uksdc.png" width="127" height="103" alt="UK Space Design Competition" loading="lazy">
+        <h2 class="project-title">UK Space Design Competition</h2>
+        <p class="project-meta">National Final Winner · <span class="nowrap">Mar 2024</span></p>
+        <div class="project-layout">
+          <div class="project-copy">
+            <section>
+              <h3>Scope</h3>
+              <p>Designed a space elevator from the Moon to a Lagrange point in 24 hours, in a team of 60 students.</p>
+            </section>
+            <section>
+              <h3>Solution</h3>
+              <ul>
+                <li><strong>CAD Design:</strong> Modelled the overall space station structure as well as satellite and cargo infrastructure in Fusion 360.</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Outcome</h3>
+              <p>Presented the design to 250 students and a panel of industry mentors, and won the national final.</p>
+            </section>
+          </div>
+          <div class="project-photos">
+            <img src="images/uksdc/design.png" width="1776" height="864" alt="Dimensioned CAD views of the space elevator station" loading="lazy">
+            <img src="images/uksdc/team.jpg" width="799" height="493" alt="The winning team at the national final" loading="lazy">
+          </div>
+        </div>
+      </article>
+      <div class="projects-end"><a class="pill-button" href="#home">Back to home</a></div>
+    </section>
 
-<section id="rocket">
-  <h2>Water Bottle Rocket</h2>
-  <p class="meta">University project · Feb – Jun 2026</p>
-  <p>Designed, built and launched water rockets that delivered a medicine payload to a target 60–90 m away.</p>
-  <div class="images">
-    <figure>
-      <div><img src="images/rocket/final-rocket.jpg" width="800" height="678" alt="Finished rocket on its adjustable-angle launcher" style="object-position: 50% 60%" loading="lazy"></div>
-      <figcaption>Designed and built an adjustable-angle launcher using laser-cut plywood, used CAM to cut an XPS foam rocket body on a CNC router and vacuum formed a HIPS nosecone.</figcaption>
-    </figure>
-    <figure class="fit">
-      <div><img src="images/rocket/trajectory.png" width="1520" height="1004" alt="Graph of rocket altitude against distance for launch angles of 30, 45 and 60 degrees, all landing at the same distance" loading="lazy"></div>
-      <figcaption>Built a MATLAB model of flight trajectory and validated against 5 test launches.</figcaption>
-    </figure>
-    <figure>
-      <div><img src="images/rocket/team.jpg" width="800" height="600" alt="The rocket team with the launcher on launch day" style="object-position: 50% 70%" loading="lazy"></div>
-      <figcaption>Awarded 1st out of 61 teams for accuracy, landing all 3 rockets in the 5 m target zone.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="gec">
-  <h2>Global Engineering Challenge</h2>
-  <p class="meta">University project · Jan 2026</p>
-  <p>Created a flood risk mitigation plan for Sheffield's River Don and River Sheaf.</p>
-  <div class="images">
-    <figure>
-      <div><img src="images/gec/flood-map.jpg" width="799" height="461" alt="Map of flood risk along Sheffield&#x27;s rivers" loading="lazy"></div>
-      <figcaption>Researched existing documentation to identify areas at risk of flooding.</figcaption>
-    </figure>
-    <figure class="fit">
-      <div><img src="images/gec/rich-picture.png" width="799" height="715" alt="Hand-drawn picture of how the flooding problem connects" loading="lazy"></div>
-      <figcaption>Mapped the stakeholders and how the problem connects.</figcaption>
-    </figure>
-    <figure class="fit">
-      <div><img src="images/gec/design-ideas.png" width="1598" height="652" alt="Sketches of grey and green flood defence ideas" loading="lazy"></div>
-      <figcaption>Compared grey and green infrastructure on cost, ethics and sustainability.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="reaching-aid">
-  <h2>Reaching Aid</h2>
-  <p class="meta">University project · Oct – Dec 2025</p>
-  <p>Designed a reaching aid for users with limited wrist movement and grip strength.</p>
-  <div class="images">
-    <figure class="fit">
-      <div><img src="images/reaching-aid/concepts.png" width="800" height="526" alt="Concept sketches of reaching aid mechanisms" loading="lazy"></div>
-      <figcaption>Developed concepts for user control, extendibility and jaw design.</figcaption>
-    </figure>
-    <figure>
-      <div><img src="images/reaching-aid/prototype.jpg" width="1171" height="1535" alt="MDF prototype gripper operated by cords" style="object-position: 50% 30%" loading="lazy"></div>
-      <figcaption>Prototyped the gripper mechanisms in MDF.</figcaption>
-    </figure>
-    <figure>
-      <div><img src="images/reaching-aid/tensile-test.jpg" width="1151" height="1535" alt="Tensile testing a material sample" style="object-position: 50% 40%" loading="lazy"></div>
-      <figcaption>Validated design durability with FMEA, FEA and tensile testing.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="edt">
-  <h2>Crater Levelling Tool</h2>
-  <p class="meta">EDT Industrial Cadets · Oct 2023 – May 2024</p>
-  <p>Designed and built a prototype crater levelling tool based on a Sellafield design problem.</p>
-  <div class="images">
-    <figure>
-      <div><img src="images/edt/prototype.jpg" width="799" height="557" alt="Prototype scraper with a scissor linkage and motor" loading="lazy"></div>
-      <figcaption>Designed scissor linkage mechanism in CAD, 3D printed and laser cut parts and assembled using shoulder bolts for H8/f7 running fit.</figcaption>
-    </figure>
-    <figure>
-      <div><img src="images/edt/strain-gauges.jpg" width="800" height="360" alt="Close-up of the scraper mechanism, strain gauges and wiring" loading="lazy"></div>
-      <figcaption>Programmed stepper motors with Arduino and automated actuation using strain-gauge sensors.</figcaption>
-    </figure>
-    <figure>
-      <div><img src="images/edt/team-rig.jpg" width="1600" height="1200" alt="The team with the scale-model test rig" loading="lazy"></div>
-      <figcaption>Built a scale model rig to test the prototype, and won Most Innovative Design Award.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="uksdc">
-  <h2>UK Space Design Competition</h2>
-  <p class="meta">National competition · Mar 2024</p>
-  <p>Designed a space elevator from the Moon to a Lagrange point in 24 hours.</p>
-  <div class="images two">
-    <figure class="drawing">
-      <div><img src="images/uksdc/design.png" width="1776" height="864" alt="Dimensioned CAD views of the space elevator station, with its dome, solar arrays and bearings" loading="lazy"></div>
-      <figcaption>Modelled the overall space station structure as well as satellite and cargo infrastructure in Fusion 360.</figcaption>
-    </figure>
-    <figure>
-      <div><img src="images/uksdc/team.jpg" width="799" height="493" alt="The competitors at the national final" style="object-position: 50% 60%" loading="lazy"></div>
-      <figcaption>Presented the design to 250 students and won the national final.</figcaption>
-    </figure>
-  </div>
-</section>
-
+    <hr>
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in Touch</h2>
+      <p>I’m looking for a 2027–28 placement year in design or R&amp;D engineering. I’d love to hear from you.</p>
+      <div class="contact-actions">
+        <a class="pill-button" href="mailto:harveytimms2@gmail.com">harveytimms2@gmail.com</a>
+        <a class="pill-button" href="https://www.linkedin.com/in/harvey-timms" target="_blank" rel="noopener noreferrer">linkedin.com/in/harvey-timms</a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
