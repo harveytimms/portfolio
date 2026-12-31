@@ -90,9 +90,7 @@ figure img { width: 100%; aspect-ratio: var(--r); object-fit: cover; background:
 .lightbox::backdrop { background: rgba(46, 44, 38, 0.88); }
 
 /* Footer */
-.contact { padding: 56px 0 72px; border-top: 1px solid var(--line); text-align: center; }
-.contact h2 { font-size: 36px; }
-.contact p { margin: 10px 0 24px; }
+.contact { padding: 40px 0 48px; border-top: 1px solid var(--line); }
 .contact .buttons { justify-content: center; }
 
 /* Tablet, or zoomed in a lot: burger menu, and Scope goes above the other text */
