@@ -96,6 +96,12 @@ figure img { width: 100%; aspect-ratio: var(--r); object-fit: cover; background:
 .contact { padding: 40px 0 48px; border-top: 1px solid var(--line); }
 .contact .buttons { justify-content: center; }
 
+/* Small laptop or half-screen window: the date gets its own line */
+@media (max-width: 1099px) {
+  .meta .dot { display: none; }
+  .date { display: block; }
+}
+
 /* Tablet, or zoomed in a lot: burger menu, and Scope goes above the other text */
 @media (max-width: 899px) {
   html { scroll-padding-top: 61px; }
@@ -120,8 +126,6 @@ figure img { width: 100%; aspect-ratio: var(--r); object-fit: cover; background:
   .logo.cadets { height: 34px; }
   .logo.avis { height: 20px; }
   .logo.uas { height: 58px; }
-  .meta .dot { display: none; }
-  .date { display: block; }
 
   .page-header { padding: 40px 0 32px; }
   .page-header h1 { font-size: 38px; }
