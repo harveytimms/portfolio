@@ -56,8 +56,8 @@ ul { padding: 0; list-style: none; }
 .logo { width: auto; height: 48px; }
 .logo.uksdc { height: 64px; }
 .logo.cadets { height: 42px; }
-.logo.avis { height: 24px; }
-.logo.uas { height: 72px; }
+.logo.avis { height: 64px; }
+.logo.uas, .logo-pair .avis { height: 72px; }
 .logo-pair { display: flex; flex: none; align-items: center; gap: 28px; }
 .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 36px 0; border-top: 1px solid var(--line); }
 
@@ -124,8 +124,8 @@ figure img { width: 100%; aspect-ratio: var(--r); object-fit: cover; background:
   .logo { height: 40px; }
   .logo.uksdc { height: 54px; }
   .logo.cadets { height: 34px; }
-  .logo.avis { height: 20px; }
-  .logo.uas { height: 58px; }
+  .logo.avis { height: 54px; }
+  .logo.uas, .logo-pair .avis { height: 58px; }
 
   .page-header { padding: 40px 0 32px; }
   .page-header h1 { font-size: 38px; }
