@@ -56,6 +56,9 @@ ul { padding: 0; list-style: none; }
 .logo { width: auto; height: 48px; }
 .logo.uksdc { height: 64px; }
 .logo.cadets { height: 42px; }
+.logo.avis { height: 24px; }
+.logo.uas { height: 72px; }
+.logo-pair { display: flex; flex: none; align-items: center; gap: 28px; }
 .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 36px 0; border-top: 1px solid var(--line); }
 
 /* University and Extracurricular */
@@ -115,6 +118,10 @@ figure img { width: 100%; aspect-ratio: var(--r); object-fit: cover; background:
   .logo { height: 40px; }
   .logo.uksdc { height: 54px; }
   .logo.cadets { height: 34px; }
+  .logo.avis { height: 20px; }
+  .logo.uas { height: 58px; }
+  .meta .dot { display: none; }
+  .date { display: block; }
 
   .page-header { padding: 40px 0 32px; }
   .page-header h1 { font-size: 38px; }
@@ -125,12 +132,14 @@ figure img { width: 100%; aspect-ratio: var(--r); object-fit: cover; background:
   .scope figure { max-width: 440px; }
 }
 
+/* Logos no longer fit on one line */
+@media (max-width: 719px) { .logos { justify-content: center; gap: 24px 36px; } }
+
 /* Phone: one column */
 @media (max-width: 599px) {
   .hero, .cards { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .profile .buttons { max-width: none; }
   .buttons { flex-direction: column; }
-  .logos { justify-content: center; gap: 24px 36px; }
 
   .page-header { grid-template-columns: minmax(0, 1fr); }
   .page-header h1 { font-size: 35px; }
@@ -138,8 +147,6 @@ figure img { width: 100%; aspect-ratio: var(--r); object-fit: cover; background:
   .project { display: flex; flex-direction: column; }
   .project-header { flex-direction: column-reverse; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
   .meta { font-size: 16px; }
-  .meta .dot { display: none; }
-  .date { display: block; }
 
   /* First image, then the text, then the other images */
   .gallery { display: contents; }
