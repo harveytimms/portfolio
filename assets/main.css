@@ -3,7 +3,7 @@
 @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/inter-400.woff2) format("woff2"); }
 @font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/inter-600.woff2) format("woff2"); }
 
-:root { --paper: #f2eddb; --ink: #4d4b44; --dark: #2e2c26; --line: #cdc8b6; }
+:root { --paper: #f2eddb; --ink: #4d4b44; --dark: #2e2c26; --line: #cdc8b6; --rule: #a49e88; }
 
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 69px; background: var(--paper); }
@@ -38,22 +38,21 @@ ul { padding: 0; list-style: none; }
 .view.is-active { display: block; }
 
 /* Home */
-.hero { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 72px; align-items: center; padding: 64px 0; }
-.headshot { width: 100%; border-radius: 50%; }
-.hero h1 { font-size: 60px; }
-.subtitle { margin: 8px 0 20px; font-size: 21px; }
-.about { max-width: 66ch; margin-bottom: 28px; font-size: 17px; line-height: 1.7; }
-.cards, .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 64px 0; border-top: 1px solid var(--line); }
+.hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; padding: 56px 0 64px; }
+.profile { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.headshot { width: 320px; border-radius: 50%; }
+.profile h1 { margin-top: 24px; font-size: 48px; }
+.profile p { margin: 6px 0 22px; font-size: 21px; }
+.profile .buttons { flex-direction: column; width: 300px; }
+.about h2 { margin-bottom: 16px; font-size: 44px; }
+.about p { margin-bottom: 28px; font-size: 17px; line-height: 1.7; }
+.about img { width: 100%; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 64px 0; border-top: 1px solid var(--line); }
 .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .card h2 { margin: 20px 0 12px; font-size: 30px; }
 .card ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; }
 .card ul a, .jump a { text-decoration: underline; text-decoration-color: #a9a593; text-underline-offset: 4px; }
 .card ul a:hover, .jump a:hover { text-decoration-color: currentColor; }
-.skills { align-items: center; }
-.skills h2 { margin-bottom: 20px; font-size: 36px; }
-.skills dl div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
-dt, strong { color: var(--dark); font-weight: 600; }
-dd { margin: 0; }
 .logo { width: auto; height: 48px; }
 .logo.uksdc { height: 64px; }
 .logo.cadets { height: 42px; }
@@ -75,15 +74,14 @@ dd { margin: 0; }
 .gallery { display: flex; gap: 16px; }
 .gallery figure { flex: calc(var(--r)) 1 0; min-width: 0; }
 figure img { width: 100%; aspect-ratio: var(--r); object-fit: cover; background: #fff; }
-figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; }
 .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 
-.details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; margin-top: 36px; }
-.details .wide { grid-column: span 2; }
+/* Three columns of text, each with a line down its left side */
+.details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+.details > div { padding: 2px 0 4px 20px; border-left: 2px solid var(--rule); }
 .details h3 { margin-bottom: 12px; font-size: 25px; }
 .details ul { display: grid; gap: 14px; }
-.details .wide ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 48px; }
-.details strong { display: block; }
+.details strong { display: block; color: var(--dark); font-weight: 600; }
 .details figure { margin-top: 20px; }
 .details * + h3 { margin-top: 28px; }
 
@@ -97,12 +95,6 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; }
 .contact p { margin: 10px 0 24px; }
 .contact .buttons { justify-content: center; }
 
-/* Small laptop, or zoomed in a little */
-@media (max-width: 1099px) {
-  .hero { grid-template-columns: 260px minmax(0, 1fr); gap: 48px; }
-  .details { gap: 40px 32px; }
-}
-
 /* Tablet, or zoomed in a lot: burger menu, and Scope goes above the other text */
 @media (max-width: 899px) {
   html { scroll-padding-top: 61px; }
@@ -112,9 +104,14 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; }
   .menu.is-open { display: grid; gap: 0; }
   .menu a { padding: 11px 0; font-size: 16px; }
 
-  .hero { grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; padding: 48px 0; }
-  .hero h1 { font-size: 48px; }
-  .cards, .skills { padding: 48px 0; }
+  .hero { padding: 44px 0 48px; }
+  .headshot { width: 240px; }
+  .profile h1 { font-size: 42px; }
+  .profile p { font-size: 18px; }
+  .profile .buttons { width: 100%; max-width: 300px; }
+  .about h2 { font-size: 36px; }
+  .about p { font-size: 16px; }
+  .cards { padding: 48px 0; }
   .card h2 { font-size: 25px; }
   .card ul { grid-template-columns: minmax(0, 1fr); }
   .logo { height: 40px; }
@@ -126,19 +123,15 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; }
   .project { padding: 44px 0 52px; }
   .project-header h2 { font-size: 32px; }
   .details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; margin-top: 28px; }
-  .details .scope, .details .wide { grid-column: 1 / -1; }
-  .details .scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 32px; }
-  .scope p:last-child { grid-column: 1 / -1; }
-  .scope figure { grid-area: 1 / 2 / 3; margin-top: 4px; }
+  .scope { grid-column: 1 / -1; }
+  .scope figure { max-width: 440px; }
 }
 
 /* Phone: one column */
 @media (max-width: 599px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px 0 44px; }
-  .headshot { width: 240px; margin: 0 auto; }
-  .hero h1, .subtitle { text-align: center; }
+  .hero, .cards { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .profile .buttons { max-width: none; }
   .buttons { flex-direction: column; }
-  .cards, .skills { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .logos { justify-content: center; gap: 24px 36px; }
 
   .page-header { grid-template-columns: minmax(0, 1fr); }
@@ -152,12 +145,10 @@ figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; }
 
   /* First image, then the text, then the other images */
   .gallery { display: contents; }
-  .gallery figure { flex: none; order: 2; margin-top: 20px; }
+  .gallery figure { flex: none; order: 2; margin-top: 16px; }
   .gallery figure:first-child { order: 0; margin-top: 0; }
-  .details { order: 1; }
-  .details, .details .wide ul { grid-template-columns: minmax(0, 1fr); }
-  .details .scope { display: block; }
-  .scope figure { margin-top: 20px; }
+  .gallery figure:nth-child(2) { margin-top: 28px; }
+  .details { order: 1; grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
